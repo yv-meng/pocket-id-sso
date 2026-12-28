@@ -1,0 +1,22 @@
+[Unit]
+Description=Pocket-ID Auth Hub
+After=network.target
+
+[Service]
+Type=simple
+User=pocket-id-sso
+Group=pocket-id-sso
+ExecStart=/usr/local/pocket-id-sso/bin/pocket-id-sso
+Environment=DATA_DIR=/usr/local/pocket-id-sso/data
+MemoryMax=256M
+CPUQuota=50%
+LimitNOFILE=65536
+LimitNPROC=128
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/usr/local/pocket-id-sso/data /usr/local/pocket-id-sso/logs /var/api -/tmp/api
+PrivateDevices=true
+
+[Install]
+WantedBy=multi-user.target
