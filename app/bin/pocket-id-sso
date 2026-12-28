@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 /usr/local/pocket-id-sso/bin/gateway_server.py --app pocket-id-sso --adapter pocket-id
